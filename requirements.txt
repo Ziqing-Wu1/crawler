@@ -1,0 +1,5 @@
+# 字节招聘爬虫依赖
+# 安装： pip install -r requirements.txt
+# 浏览器： playwright install chromium   （必须，否则无法运行抓取引擎）
+playwright>=1.40
+requests>=2.31

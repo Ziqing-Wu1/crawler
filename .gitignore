@@ -1,0 +1,21 @@
+# ===== 密钥与本地配置（绝不提交）=====
+.env
+
+# ===== WorkBuddy 工作区数据（会话记忆/应用注册，与本仓库无关）=====
+.workbuddy/
+.wbapp_*.genie
+
+# ===== 生成物（可由脚本重新生成，不入库）=====
+# jobs_report.html 由 view_jobs.py 从云库生成（约 20MB）
+jobs_report.html
+
+# ===== 调试快照与运行状态 =====
+debug/
+state/
+
+# ===== 日志 =====
+*.log
+
+# ===== Python 缓存 =====
+__pycache__/
+*.pyc
