@@ -64,6 +64,12 @@ python -m unittest discover -s tests -v
 
 每次触发先抓第 1 页，比对首页职位 id 集合与库内总数，均未变化则整轮跳过。库内计数曾因 PostgREST 单页 1000 行静默截断而恒返回 1000（实测 count=1000 vs 库内 7238），修复为 `Prefer: count=exact` 读响应头 `Content-Range`（O(1)），翻页数行做兜底（O(n)），两者都保证返回正确值。详见 `DECISIONS.md` D-T004。
 
+## 数据库结构与分析查询
+
+- `migrations/001_init.sql`：46 列表结构的版本化图纸（列类型由 7238 行真实数据反推——网关不暴露 schema 规格）。新增列时追加 `002_xxx.sql`，不手工改云端。
+- `analytics/`：4 个 PostgreSQL 分析查询（城市分布/职能汇总/FILTER 交叉表/发布月趋势），每个文件头部附 7238 条真实数据的预期输出。生产云库走 REST 不接受任意 SQL，查询可在任何 PostgreSQL 实例复现。
+- 数据质量注记：`min_salary/max_salary/education/experience` 等 8 列在当前数据中全空（校招 API 不返回），读侧已做推断/兜底。
+
 ## 已知坑
 
 - **双 Python 环境**：本机若同时存在多个 Python，`pip` 与 `python` 可能指向不同环境。一律用 `python -m pip install`。
