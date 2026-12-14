@@ -1,5 +1,8 @@
 # 字节招聘爬虫依赖
-# 安装： pip install -r requirements.txt
+# 安装： python -m pip install -r requirements.txt
 # 浏览器： playwright install chromium   （必须，否则无法运行抓取引擎）
+# 注意：用 python -m pip 而非裸 pip（多 Python 环境下二者可能指向不同解释器）
 playwright>=1.40
 requests>=2.31
+fastapi>=0.110
+uvicorn[standard]>=0.29
